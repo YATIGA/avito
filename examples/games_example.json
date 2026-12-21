@@ -1,0 +1,18 @@
+[
+  {
+    "platform": "PS3",
+    "code": "DEMO-PS3-001",
+    "name_en": "Example Game",
+    "name_ru": "Пример игры",
+    "localization": "sub",
+    "max_buy": 700,
+    "avg_buy": 550,
+    "min_sell": 900,
+    "avg_sell": 1100
+  },
+  {
+    "platform": "PS4",
+    "code": "DEMO-PS4-002",
+    "name_en": "Example Game"
+  }
+]

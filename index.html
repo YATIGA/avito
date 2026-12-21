@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Учёт дисков — Авито</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="config.js"></script>
+  <script defer src="js/entry.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/schema.js"></script>
+  <script defer src="js/backup.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">A</span><div><strong>Авито / Учёт дисков</strong><small>Продажи и склад</small></div></div>
+    <div class="header-right"><span id="sync" class="sync">Загрузка…</span><button id="refresh" class="secondary icon-button" title="Обновить данные">↻</button><button id="logout" class="secondary" hidden>Выйти</button></div>
+  </header>
+  <p id="waiting" class="empty" role="status">Подключение…</p>
+  <div id="auth" hidden>
+    <form id="login-form" class="login-panel">
+      <h1>Вход в учёт дисков</h1>
+      <p>Введите данные учётной записи сотрудника.</p>
+      <label>Email<input type="email" name="email" required autocomplete="username"></label>
+      <label>Пароль<input type="password" name="password" required autocomplete="current-password"></label>
+      <button type="submit" class="primary">Войти</button><p id="login-error" class="error"></p>
+    </form>
+  </div>
+  <div id="app" hidden>
+    <nav id="nav" aria-label="Разделы">
+      <button data-page="operations" class="active">Движение средств</button>
+      <button data-page="stock">Активы</button>
+      <button data-page="employees">Сотрудники</button>
+      <button data-page="analytics">Аналитика</button>
+      <button data-page="games">Каталог игр</button>
+      <button data-page="opening_stock">Начальные остатки</button>
+      <button id="backup" title="Скачать структуру и данные">Export</button>
+      <button id="wipe" title="Очистить данные приложения">Delete</button>
+    </nav>
+    <main>
+      <div id="demo-notice" class="notice" hidden><span><b>Демонстрационный режим.</b> Данные сохраняются только в этом браузере. Для совместной работы подключите Supabase.</span><button id="demo-reset" class="secondary">Сбросить демо</button></div>
+      <div id="page"></div>
+    </main>
+  </div>
+  <div id="editor" hidden>
+    <form id="edit-form">
+      <div id="form-fields"></div>
+      <p id="form-error" class="error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" id="cancel-editor" class="secondary">Отменить</button><button type="submit" class="primary" id="save-button">Подтвердить</button></div>
+    </form>
+  </div>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
